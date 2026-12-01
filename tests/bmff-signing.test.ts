@@ -5,7 +5,7 @@ import { BMFF } from '../src/asset';
 import { CoseAlgorithmIdentifier } from '../src/cose';
 import { SuperBox } from '../src/jumbf';
 import { BMFFHashAssertion, Manifest, ManifestStore, ValidationStatusCode } from '../src/manifest';
-import { loadTestCertificate } from './utils/testCertificates';
+import { loadTestCertificate, loadTestValidationOptions, TestCertificate } from './utils/testCertificates';
 
 // BMFF test files
 const sourceFile = 'tests/fixtures/trustnxt-icon.heic';
@@ -16,6 +16,14 @@ const targetFileV3 = 'tests/fixtures/trustnxt-icon-signed-v3-test.heic';
 const mp4SourceFile = 'tests/fixtures/test-video.mp4';
 const mp4TargetFileV2 = 'tests/fixtures/test-video-signed-v2-test.mp4';
 const mp4TargetFileV3 = 'tests/fixtures/test-video-signed-v3-test.mp4';
+
+const es256Certificate: TestCertificate = {
+    name: 'ES256 sample certificate',
+    certificateFile: 'tests/fixtures/sample_es256.pem',
+    privateKeyFile: 'tests/fixtures/sample_es256.key',
+    algorithm: CoseAlgorithmIdentifier.ES256,
+};
+const es256ValidationOptions = await loadTestValidationOptions(es256Certificate);
 
 describe('BMFF Signing Tests', function () {
     let manifestV2: Manifest | undefined;
@@ -91,7 +99,7 @@ describe('BMFF Signing Tests', function () {
 
         const superBox = SuperBox.fromBuffer(jumbf);
         const manifestStore = ManifestStore.read(superBox);
-        const validationResult = await manifestStore.validate(asset);
+        const validationResult = await manifestStore.validate(asset, es256ValidationOptions);
 
         assert.ok(validationResult.isValid, 'Validation result invalid');
         assert.ok(
@@ -113,7 +121,7 @@ describe('BMFF Signing Tests', function () {
 
         const superBox = SuperBox.fromBuffer(jumbf);
         const manifestStore = ManifestStore.read(superBox);
-        const validationResult = await manifestStore.validate(asset);
+        const validationResult = await manifestStore.validate(asset, es256ValidationOptions);
 
         assert.ok(validationResult.isValid, 'Validation result invalid');
         assert.ok(
@@ -240,7 +248,7 @@ describe('MP4 Video Signing Tests', function () {
 
         const superBox = SuperBox.fromBuffer(jumbf);
         const manifestStore = ManifestStore.read(superBox);
-        const validationResult = await manifestStore.validate(asset);
+        const validationResult = await manifestStore.validate(asset, es256ValidationOptions);
 
         assert.ok(validationResult.isValid, 'MP4 validation result invalid');
         assert.ok(
@@ -262,7 +270,7 @@ describe('MP4 Video Signing Tests', function () {
 
         const superBox = SuperBox.fromBuffer(jumbf);
         const manifestStore = ManifestStore.read(superBox);
-        const validationResult = await manifestStore.validate(asset);
+        const validationResult = await manifestStore.validate(asset, es256ValidationOptions);
 
         assert.ok(validationResult.isValid, 'MP4 validation result invalid');
         assert.ok(

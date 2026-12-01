@@ -4,7 +4,12 @@ import { afterAll, describe, it } from 'bun:test';
 import { JPEG } from '../src/asset';
 import { SuperBox } from '../src/jumbf';
 import { DataHashAssertion, Manifest, ManifestStore } from '../src/manifest';
-import { getExpectedValidationStatusEntries, loadTestCertificate, TEST_CERTIFICATES } from './utils/testCertificates';
+import {
+    getExpectedValidationStatusEntries,
+    loadTestCertificate,
+    loadTestValidationOptions,
+    TEST_CERTIFICATES,
+} from './utils/testCertificates';
 
 // location of the image to sign
 const sourceFile = 'tests/fixtures/trustnxt-icon.jpg';
@@ -82,7 +87,10 @@ describe('Functional Signing Tests', function () {
                 const manifestStore = ManifestStore.read(superBox);
 
                 // validate the asset against the store
-                const validationResult = await manifestStore.validate(asset);
+                const validationResult = await manifestStore.validate(
+                    asset,
+                    await loadTestValidationOptions(certificate),
+                );
 
                 // check individual codes
                 assert.deepEqual(validationResult.statusEntries, getExpectedValidationStatusEntries(manifest.label));
