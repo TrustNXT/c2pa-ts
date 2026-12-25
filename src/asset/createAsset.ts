@@ -1,14 +1,15 @@
 import { BMFF } from './BMFF';
 import { JPEG } from './JPEG';
 import { MP3 } from './MP3';
+import { PDF } from './PDF';
 import { PNG } from './PNG';
 import { Asset, AssetSource, AssetType } from './types';
 
 /**
- * Ordered list of known asset types. Cheap magic-byte checks (JPEG, PNG, MP3)
+ * Ordered list of known asset types. Cheap magic-byte checks (JPEG, PNG, MP3, PDF)
  * come first; BMFF reads up to 4 KB and is therefore checked last.
  */
-const knownAssetTypes: AssetType[] = [JPEG, PNG, MP3, BMFF];
+const knownAssetTypes: AssetType[] = [JPEG, PNG, MP3, PDF, BMFF];
 
 /**
  * Creates an {@link Asset} of the correct type for the given source without
